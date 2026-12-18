@@ -13,7 +13,6 @@
   },
   "overrides": {
     "rolldown": "1.2.1",
-    "@tanstack/start-server-core": "1.169.39"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.51",
