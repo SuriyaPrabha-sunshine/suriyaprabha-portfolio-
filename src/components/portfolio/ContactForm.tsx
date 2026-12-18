@@ -33,25 +33,46 @@ export function ContactForm() {
     e.preventDefault();
     setServerError(null);
     if (!validate()) return;
+    if (website.trim()) return; // Honeypot spam check
+
     setStatus("sending");
     try {
-      const captchaToken = await getRecaptchaToken("contact_form");
-      const res = await submit({
-        data: {
-          name: form.name.trim(),
-          email: form.email.trim(),
-          subject: form.subject.trim(),
-          message: form.message.trim(),
-          website,
-          captchaToken,
-        },
-      });
-      if (res.ok) {
+      const response = await fetch(
+        "https://formsubmit.co/ajax/suriyaprabha30boopalan@gmail.com",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name: form.name.trim(),
+            email: form.email.trim(),
+            subject: form.subject.trim(),
+            message: form.message.trim(),
+            _subject: `Portfolio Contact: ${form.subject.trim()}`,
+            _template: "table",
+            _captcha: "false",
+          }),
+        }
+      );
+
+      const result = (await response.json()) as {
+        success?: boolean | string;
+        message?: string;
+      };
+
+      const accepted =
+        result.success === true || result.success === "true";
+
+      if (response.ok && accepted) {
         setSentName(form.name.trim().split(" ")[0] ?? form.name.trim());
         setForm({ name: "", email: "", subject: "", message: "" });
         setStatus("sent");
       } else {
-        setServerError(res.error);
+        setServerError(
+          result.message || "Could not send your message. Please try again."
+        );
         setStatus("idle");
       }
     } catch {
