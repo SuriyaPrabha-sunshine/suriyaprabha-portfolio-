@@ -1,4 +1,3 @@
-import { getRequestHeader } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { checkRateLimit } from "@/lib/rate-limit.server";
 
@@ -137,12 +136,7 @@ export async function deliverContactMessage(
   /* ---------- Get User IP ---------- */
 
   const ip =
-    getRequestHeader("cf-connecting-ip") ??
-    getRequestHeader("x-forwarded-for")
-      ?.split(",")[0]
-      ?.trim() ??
-    "unknown";
-
+   const ip = "unknown";
   console.log("Contact request IP:", ip);
 
   /* ---------- Verify reCAPTCHA ---------- */
