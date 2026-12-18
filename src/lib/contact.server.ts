@@ -135,7 +135,6 @@ export async function deliverContactMessage(
 
   /* ---------- Get User IP ---------- */
 
-  const ip =
    const ip = "unknown";
   console.log("Contact request IP:", ip);
 
