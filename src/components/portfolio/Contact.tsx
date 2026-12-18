@@ -37,13 +37,22 @@ export function Contact() {
           <p className="mt-2 text-sm break-all">{profile.email}</p>
           <div className="mt-5 flex flex-wrap gap-2">
             <a
-              href={`mailto:${profile.email}`}
+              href={`mailto:${profile.email}?subject=Portfolio%20Inquiry`}
               className="text-primary-foreground inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold tracking-wide"
               style={{ backgroundImage: "var(--gradient-hero)" }}
             >
               EMAIL ME <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
+            <a
+              href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}&su=${encodeURIComponent("Portfolio Inquiry")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border-border hover:border-primary/50 inline-flex min-h-11 items-center gap-2 rounded-full border px-5 py-2.5 text-xs font-semibold tracking-wide"
+            >
+              OPEN GMAIL <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
             <button
+              type="button"
               onClick={copyEmail}
               className="border-border hover:border-primary/50 inline-flex min-h-11 items-center gap-2 rounded-full border px-5 py-2.5 text-xs font-semibold tracking-wide"
             >
